@@ -1,0 +1,56 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>TP: Book Reading tracker</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-gray-50 min-h-screen p-6">
+  <div class="max-w-4xl mx-auto">
+    <h1 class="text-3xl font-bold mb-6">TP: Book Reading tracker</h1>
+
+    <section class="bg-white p-6 rounded shadow mb-6">
+      <h2 class="text-xl font-semibold mb-4">Add new book</h2>
+      <form id="bookForm" class="grid grid-cols-1 md:grid-cols-2 gap-4">
+        <input required name="title" placeholder="Title" class="border p-2 rounded" />
+        <input required name="author" placeholder="Author" class="border p-2 rounded" />
+        <input required name="pages" type="number" min="1" placeholder="Pages" class="border p-2 rounded" />
+        <input required name="pagesRead" type="number" min="0" placeholder="Pages read" value="0" class="border p-2 rounded" />
+        <select required name="status" class="border p-2 rounded">
+          <option value="Want to read">Want to read</option>
+          <option value="Currently reading">Currently reading</option>
+          <option value="Read">Read</option>
+          <option value="Re-read">Re-read</option>
+          <option value="DNF">DNF</option>
+          <option value="Returned Unread">Returned Unread</option>
+        </select>
+        <select required name="format" class="border p-2 rounded">
+          <option value="Print">Print</option>
+          <option value="PDF">PDF</option>
+          <option value="Ebook">Ebook</option>
+          <option value="AudioBook">AudioBook</option>
+        </select>
+        <input required name="price" type="number" min="0" placeholder="Price" class="border p-2 rounded" />
+        <input name="suggestedBy" placeholder="Suggested by" class="border p-2 rounded" />
+        <div class="md:col-span-2 flex gap-2">
+          <button type="submit" class="bg-blue-600 text-white px-4 py-2 rounded">Save book</button>
+          <button id="clearBtn" type="button" class="bg-gray-200 px-4 py-2 rounded">Clear</button>
+        </div>
+      </form>
+    </section>
+
+    <section class="bg-white p-6 rounded shadow mb-6">
+      <h2 class="text-xl font-semibold mb-4">Books</h2>
+      <div id="booksList" class="space-y-4"></div>
+    </section>
+
+    <section class="bg-white p-6 rounded shadow">
+      <h2 class="text-xl font-semibold mb-4">Global summary</h2>
+      <div id="globalSummary" class="text-gray-700"></div>
+    </section>
+  </div>
+
+  <script type="module" src="/dist/public/main.js"></script>
+</body>
+</html>
